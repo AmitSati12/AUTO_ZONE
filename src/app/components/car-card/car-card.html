@@ -1,0 +1,36 @@
+<div class="car-card" *ngIf="car">
+  <div class="car-image">
+    <img [src]="car.images[0]" [alt]="car.make + ' ' + car.model" />
+    <div class="badges">
+      <span class="badge badge-certified" *ngIf="car.certified">Certified</span>
+      <span class="badge badge-owner" *ngIf="car.owners === 1">1st Owner</span>
+    </div>
+  </div>
+
+  <div class="car-content">
+    <h3 class="car-title">{{ car.make }} {{ car.model }} {{ car.variant }}</h3>
+
+    <div class="car-info">
+      <span>{{ car.year }}</span>
+      <span class="separator">•</span>
+      <span>{{ formatKm(car.kmDriven) }}</span>
+      <span class="separator">•</span>
+      <span>{{ car.fuelType }}</span>
+      <span class="separator">•</span>
+      <span>{{ car.transmission }}</span>
+    </div>
+
+    <div class="car-location">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      {{ car.location }}
+    </div>
+
+    <div class="car-footer">
+      <div class="car-price">{{ formatPrice(car.price) }}</div>
+      <a [routerLink]="['/car-detail', car.id]" class="view-details-btn">View Details</a>
+    </div>
+  </div>
+</div>

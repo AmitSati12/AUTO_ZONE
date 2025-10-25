@@ -1,0 +1,62 @@
+<div class="listings-page">
+  <div class="container">
+    <div class="listings-header">
+      <h1>Browse Cars</h1>
+      <button class="mobile-filter-toggle" (click)="toggleMobileFilters()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        Filters
+      </button>
+    </div>
+
+    <div class="listings-layout">
+      <aside class="sidebar" [class.show]="showMobileFilters">
+        <div class="sidebar-header">
+          <h3>Filters</h3>
+          <button class="close-btn" (click)="toggleMobileFilters()">×</button>
+        </div>
+        <app-filter-sidebar (filterChange)="onFilterChange($event)"></app-filter-sidebar>
+      </aside>
+
+      <main class="listings-main">
+        <div class="listings-info">
+          <p>Showing {{ paginatedCars.length }} of {{ cars.length }} cars</p>
+        </div>
+
+        <div class="cars-grid" *ngIf="cars.length > 0">
+          <app-car-card *ngFor="let car of paginatedCars" [car]="car"></app-car-card>
+        </div>
+
+        <div class="no-results" *ngIf="cars.length === 0">
+          <h3>No cars found</h3>
+          <p>Try adjusting your filters to see more results</p>
+        </div>
+
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button 
+            (click)="goToPage(currentPage - 1)" 
+            [disabled]="currentPage === 1"
+            class="page-btn">
+            Previous
+          </button>
+          <button 
+            *ngFor="let page of pages" 
+            (click)="goToPage(page)"
+            [class.active]="currentPage === page"
+            class="page-num">
+            {{ page }}
+          </button>
+          <button 
+            (click)="goToPage(currentPage + 1)" 
+            [disabled]="currentPage === totalPages"
+            class="page-btn">
+            Next
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="filter-sidebar">
+  <div class="filter-header">
+    <h3>Filters</h3>
+    <button class="clear-btn" (click)="clearFilters()">Clear All</button>
+  </div>
+
+  <div class="filter-section">
+    <h4>Sort By</h4>
+    <select [(ngModel)]="sortBy" (change)="applyFilters()" class="sort-select">
+      <option value="">Default</option>
+      <option *ngFor="let option of sortOptions" [value]="option.value">{{ option.label }}</option>
+    </select>
+  </div>
+
+  <div class="filter-section">
+    <h4>Price Range</h4>
+    <div class="price-display">{{ formatPrice(priceMin) }} - {{ formatPrice(priceMax) }}</div>
+    <input type="range" [(ngModel)]="priceMin" [min]="50000" [max]="priceMax" [step]="50000" (input)="applyFilters()" class="price-slider" />
+    <input type="range" [(ngModel)]="priceMax" [min]="priceMin" [max]="5000000" [step]="50000" (input)="applyFilters()" class="price-slider" />
+  </div>
+
+  <div class="filter-section">
+    <h4>Make</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let make of makes" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedMakes.includes(make)" (change)="toggleSelection(selectedMakes, make)" />
+        {{ make }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Body Type</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let type of bodyTypes" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedBodyTypes.includes(type)" (change)="toggleSelection(selectedBodyTypes, type)" />
+        {{ type }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Fuel Type</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let fuel of fuelTypes" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedFuelTypes.includes(fuel)" (change)="toggleSelection(selectedFuelTypes, fuel)" />
+        {{ fuel }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Transmission</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let trans of transmissions" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedTransmissions.includes(trans)" (change)="toggleSelection(selectedTransmissions, trans)" />
+        {{ trans }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Year Range</h4>
+    <div class="year-inputs">
+      <select [(ngModel)]="yearMin" (change)="applyFilters()" class="year-select">
+        <option *ngFor="let year of [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]" [value]="year">{{ year }}</option>
+      </select>
+      <span>to</span>
+      <select [(ngModel)]="yearMax" (change)="applyFilters()" class="year-select">
+        <option *ngFor="let year of [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]" [value]="year">{{ year }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>KM Driven</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let range of kmRanges" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedKmRanges.includes(range)" (change)="toggleSelection(selectedKmRanges, range)" />
+        {{ range }} km
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Owners</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let owner of owners" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedOwners.includes(owner)" (change)="toggleSelection(selectedOwners, owner)" />
+        {{ owner }}{{ owner === 1 ? 'st' : owner === 2 ? 'nd' : owner === 3 ? 'rd' : 'th' }} Owner
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h4>Location</h4>
+    <div class="checkbox-group">
+      <label *ngFor="let location of locations" class="checkbox-label">
+        <input type="checkbox" [checked]="selectedLocations.includes(location)" (change)="toggleSelection(selectedLocations, location)" />
+        {{ location }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-actions">
+    <button class="apply-btn" (click)="applyFilters()">Apply Filters</button>
+  </div>
+</div>

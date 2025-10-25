@@ -1,0 +1,40 @@
+<div class="search-bar">
+  <div class="search-grid">
+    <div class="search-field">
+      <label>Search</label>
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Search by make, model..." />
+    </div>
+    
+    <div class="search-field">
+      <label>Make</label>
+      <select [(ngModel)]="selectedMake">
+        <option value="">All Makes</option>
+        <option *ngFor="let make of makes" [value]="make">{{ make }}</option>
+      </select>
+    </div>
+    
+    <div class="search-field">
+      <label>Price Range</label>
+      <select [(ngModel)]="selectedPriceRange">
+        <option value="">All Prices</option>
+        <option *ngFor="let range of priceRanges" [value]="range">{{ range }}</option>
+      </select>
+    </div>
+    
+    <div class="search-field">
+      <label>Location</label>
+      <select [(ngModel)]="selectedLocation">
+        <option value="">All Locations</option>
+        <option *ngFor="let location of locations" [value]="location">{{ location }}</option>
+      </select>
+    </div>
+    
+    <button class="search-btn" (click)="onSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      Search
+    </button>
+  </div>
+</div>

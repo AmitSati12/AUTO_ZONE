@@ -1,0 +1,165 @@
+<div class="car-detail-page" *ngIf="car">
+  <div class="breadcrumb">
+    <div class="container">
+      <a routerLink="/home">Home</a> / <a routerLink="/listings">Cars</a> / {{ car.make }} {{ car.model }}
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="detail-layout">
+      <div class="main-content">
+        <div class="image-gallery">
+          <div class="main-image">
+            <img [src]="car.images[selectedImage]" [alt]="car.make + ' ' + car.model" />
+          </div>
+          <div class="image-thumbnails">
+            <div *ngFor="let image of car.images; let i = index" 
+                 class="thumbnail" 
+                 [class.active]="selectedImage === i"
+                 (click)="selectImage(i)">
+              <img [src]="image" [alt]="'Image ' + (i + 1)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="car-overview">
+          <h2>Overview</h2>
+          <div class="overview-grid">
+            <div class="overview-item">
+              <span class="label">Registration Year</span>
+              <span class="value">{{ car.year }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">KM Driven</span>
+              <span class="value">{{ formatKm(car.kmDriven) }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Fuel Type</span>
+              <span class="value">{{ car.fuelType }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Transmission</span>
+              <span class="value">{{ car.transmission }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Owners</span>
+              <span class="value">{{ car.owners }} Owner{{ car.owners > 1 ? 's' : '' }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Insurance</span>
+              <span class="value">{{ car.insuranceValid ? car.insuranceType : 'Expired' }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Engine</span>
+              <span class="value">{{ car.engineDisplacement }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Max Power</span>
+              <span class="value">{{ car.maxPower }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Seating</span>
+              <span class="value">{{ car.seatingCapacity }} Seats</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Color</span>
+              <span class="value">{{ car.color }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">Mileage</span>
+              <span class="value">{{ car.mileage }}</span>
+            </div>
+            <div class="overview-item">
+              <span class="label">RTO</span>
+              <span class="value">{{ car.rtoLocation }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-features">
+          <h2>Key Features & Specifications</h2>
+          <div class="features-grid">
+            <div *ngFor="let feature of car.features" class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              {{ feature }}
+            </div>
+          </div>
+        </div>
+
+        <div class="inspection-report">
+          <h2>Inspection Report</h2>
+          <div class="inspection-badge">
+            <span class="score">{{ car.inspectionScore }}/140</span>
+            <span>140-Point Inspection Completed</span>
+          </div>
+          <button class="download-btn">Download Full Report</button>
+        </div>
+
+        <div class="emi-calculator">
+          <h2>EMI Calculator</h2>
+          <div class="calculator-form">
+            <div class="form-group">
+              <label>Loan Amount</label>
+              <input type="number" [(ngModel)]="loanAmount" (input)="calculateEMI()" />
+            </div>
+            <div class="form-group">
+              <label>Down Payment: {{ formatPrice(downPayment) }}</label>
+              <input type="range" [(ngModel)]="downPayment" [min]="0" [max]="car.price" [step]="10000" (input)="calculateEMI()" />
+            </div>
+            <div class="form-group">
+              <label>Interest Rate (%)</label>
+              <input type="number" [(ngModel)]="interestRate" [step]="0.1" (input)="calculateEMI()" />
+            </div>
+            <div class="form-group">
+              <label>Tenure</label>
+              <select [(ngModel)]="tenure" (change)="calculateEMI()">
+                <option *ngFor="let option of tenureOptions" [value]="option.value">{{ option.label }}</option>
+              </select>
+            </div>
+            <div class="emi-result">
+              <span>Monthly EMI</span>
+              <strong>{{ formatPrice(monthlyEMI) }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="similar-cars" *ngIf="similarCars.length > 0">
+          <h2>Similar Cars</h2>
+          <div class="similar-cars-grid">
+            <app-car-card *ngFor="let similarCar of similarCars" [car]="similarCar"></app-car-card>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="price-card">
+          <h1>{{ car.make }} {{ car.model }}</h1>
+          <p class="variant">{{ car.variant }} • {{ car.year }}</p>
+          <div class="price">{{ formatPrice(car.price) }}</div>
+          <div class="quick-info">
+            <span>{{ formatKm(car.kmDriven) }}</span>
+            <span>•</span>
+            <span>{{ car.fuelType }}</span>
+            <span>•</span>
+            <span>{{ car.transmission }}</span>
+            <span>•</span>
+            <span>{{ car.owners }} Owner</span>
+          </div>
+          
+          <div class="badges">
+            <span class="badge" *ngIf="car.certified">Certified</span>
+            <span class="badge" *ngIf="car.insuranceValid">Insurance Valid</span>
+          </div>
+
+          <div class="action-buttons">
+            <a [routerLink]="['/checkout', car.id]" class="btn-primary">Buy Now</a>
+            <button class="btn-secondary">Schedule Test Drive</button>
+            <button class="btn-secondary">Contact Seller</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

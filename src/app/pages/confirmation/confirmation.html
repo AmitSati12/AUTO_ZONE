@@ -1,0 +1,69 @@
+<div class="confirmation-page" *ngIf="orderData">
+  <div class="container">
+    <div class="confirmation-card">
+      <div class="success-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#21808D" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+
+      <h1>Booking Confirmed!</h1>
+      <p class="order-id">Order ID: <strong>{{ orderId }}</strong></p>
+      <p class="thank-you">Thank you for choosing AutoHub. Our team will contact you within 24 hours.</p>
+
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        
+        <div class="car-details">
+          <img [src]="orderData.car.images[0]" [alt]="orderData.car.make + ' ' + orderData.car.model" />
+          <div>
+            <h3>{{ orderData.car.make }} {{ orderData.car.model }}</h3>
+            <p>{{ orderData.car.year }} • {{ orderData.car.variant }}</p>
+            <p class="price">{{ formatPrice(orderData.car.price) }}</p>
+          </div>
+        </div>
+
+        <div class="customer-details">
+          <h3>Customer Information</h3>
+          <div class="detail-row">
+            <span>Name:</span>
+            <strong>{{ orderData.customer.fullName }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Email:</span>
+            <strong>{{ orderData.customer.email }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Phone:</span>
+            <strong>{{ orderData.customer.phone }}</strong>
+          </div>
+        </div>
+
+        <div class="delivery-details">
+          <h3>Delivery Address</h3>
+          <p>{{ orderData.customer.addressLine1 }}</p>
+          <p *ngIf="orderData.customer.addressLine2">{{ orderData.customer.addressLine2 }}</p>
+          <p>{{ orderData.customer.city }}, {{ orderData.customer.state }} - {{ orderData.customer.pincode }}</p>
+        </div>
+
+        <div class="test-drive-details" *ngIf="orderData.customer.testDrive">
+          <h3>Test Drive Scheduled</h3>
+          <p><strong>Date:</strong> {{ orderData.customer.testDriveDate }}</p>
+          <p><strong>Time:</strong> {{ orderData.customer.testDriveTime }}</p>
+        </div>
+
+        <div class="total-amount">
+          <span>Total Amount:</span>
+          <strong>{{ formatPrice(orderData.total) }}</strong>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a routerLink="/home" class="btn-primary">Back to Home</a>
+        <a routerLink="/listings" class="btn-secondary">Browse More Cars</a>
+        <button class="btn-secondary" onclick="window.print()">Download Invoice</button>
+      </div>
+    </div>
+  </div>
+</div>

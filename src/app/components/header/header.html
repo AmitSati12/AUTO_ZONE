@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header-container">
+    <div class="header-content">
+      <a routerLink="/home" class="logo">
+        <span class="logo-text">AutoHub</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
+        <a routerLink="/listings" routerLinkActive="active" class="nav-link">Buy Cars</a>
+        <a href="#" class="nav-link">Sell Car</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+        <span class="hamburger-icon" [class.open]="menuOpen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" [class.open]="menuOpen">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="mobile-nav-link" (click)="closeMenu()">Home</a>
+    <a routerLink="/listings" routerLinkActive="active" class="mobile-nav-link" (click)="closeMenu()">Buy Cars</a>
+    <a href="#" class="mobile-nav-link" (click)="closeMenu()">Sell Car</a>
+    <a href="#" class="mobile-nav-link" (click)="closeMenu()">About</a>
+    <a href="#" class="mobile-nav-link" (click)="closeMenu()">Contact</a>
+  </div>
+</header>

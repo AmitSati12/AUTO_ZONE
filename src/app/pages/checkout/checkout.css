@@ -1,0 +1,285 @@
+.checkout-page {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: #FCFCF9;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.container h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1F2121;
+  margin: 0 0 32px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.checkout-form {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-section {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.form-section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1F2121;
+  margin: 0 0 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F2121;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #CCCCCC;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #21808D;
+}
+
+.error {
+  color: #E63946;
+  font-size: 12px;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #1F2121;
+  cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #21808D;
+}
+
+.finance-details {
+  margin-top: 20px;
+  padding: 20px;
+  background: #F0F9FA;
+  border-radius: 8px;
+}
+
+.emi-display {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #21808D;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #1F2121;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #21808D;
+}
+
+.test-drive-details {
+  margin-top: 16px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: #E68161;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #D16F50;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  color: #21808D;
+  border: 2px solid #21808D;
+}
+
+.btn-secondary:hover {
+  background: #21808D;
+  color: white;
+}
+
+.order-summary {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.order-summary h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1F2121;
+  margin: 0 0 20px;
+}
+
+.summary-car {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.summary-car img {
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.car-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2121;
+  margin: 0 0 4px;
+}
+
+.car-info p {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+}
+
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.price-item.total {
+  font-size: 18px;
+  padding-top: 16px;
+  border-top: 2px solid #21808D;
+}
+
+.price-item strong {
+  color: #1F2121;
+  font-weight: 600;
+}
+
+.price-item.total strong {
+  color: #21808D;
+}
+
+.delivery-info,
+.emi-info {
+  font-size: 14px;
+  color: #666666;
+}
+
+.delivery-info p,
+.emi-info p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .form-actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .checkout-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}

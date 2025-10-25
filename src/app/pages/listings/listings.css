@@ -1,0 +1,197 @@
+.listings-page {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: #FCFCF9;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.listings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.listings-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1F2121;
+  margin: 0;
+}
+
+.mobile-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #21808D;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.listings-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.sidebar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 2000;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.sidebar.show {
+  display: block;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #1F2121;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #666666;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listings-main {
+  width: 100%;
+}
+
+.listings-info {
+  margin-bottom: 16px;
+  color: #666666;
+  font-size: 16px;
+}
+
+.listings-info p {
+  margin: 0;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 64px 16px;
+}
+
+.no-results h3 {
+  font-size: 24px;
+  color: #1F2121;
+  margin: 0 0 12px;
+}
+
+.no-results p {
+  color: #666666;
+  margin: 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-btn,
+.page-num {
+  padding: 10px 16px;
+  background: white;
+  color: #1F2121;
+  border: 1px solid #CCCCCC;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled),
+.page-num:hover {
+  background: #21808D;
+  color: white;
+  border-color: #21808D;
+}
+
+.page-num.active {
+  background: #21808D;
+  color: white;
+  border-color: #21808D;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (min-width: 640px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-filter-toggle {
+    display: none;
+  }
+
+  .listings-layout {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 80px;
+    padding: 0;
+    background: transparent;
+    z-index: 1;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .cars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
